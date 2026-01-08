@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Failed</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin:0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #8e0e00, #1f1c18);
+            color: white;
+            text-align: center;
+        }
+
+        .box {
+            max-width: 400px;
+            margin: 60px auto;
+            background: white;
+            color: #333;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            animation: pop 0.6s ease;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.7); opacity:0; }
+            to { transform: scale(1); opacity:1; }
+        }
+
+        .cross-img {
+            width: 120px;
+            margin: 10px auto;
+        }
+
+        h2 {
+            color: red;
+        }
+
+        .reason {
+            background: #ffe5e5;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            color: #900;
+        }
+
+        .btn {
+            width: 90%;
+            padding: 12px;
+            font-size: 18px;
+            background: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .small {
+            font-size: 12px;
+            color: gray;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <img src="cross.png" class="cross-img">
+
+    <h2>Payment Not Received</h2>
+
+    <p>Your payment could not be verified.</p>
+
+    <div class="reason">
+        Possible Reasons:
+        <ul style="text-align:left;">
+            <li>Transaction pending from bank</li>
+            <li>Wrong UPI reference ID</li>
+            <li>Payment timeout</li>
+            <li>Network issue</li>
+        </ul>
+    </div>
+
+    <button class="btn" onclick="window.location.href='index.html'">
+        Try Again
+    </button>
+
+    <p class="small"> FACEBOOK OFFICIAL 2026</p>
+
+</div>
+
+</body>
+</html>

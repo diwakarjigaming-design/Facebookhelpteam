@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Processing...</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+        }
+
+        .box {
+            max-width: 400px;
+            margin: 80px auto;
+            background: rgba(0,0,0,0.5);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .loader {
+            border: 6px solid #ccc;
+            border-top: 6px solid #00ffcc;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            margin: 20px auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .timer {
+            font-size: 28px;
+            margin-top: 15px;
+            color: #00ffcc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Processing Payment...</h2>
+    <p>Please wait, do not refresh the page</p>
+
+    <div class="loader"></div>
+
+    <p>Checking Facebook Server...</p>
+    <div class="timer" id="time">05:00</div>
+</div>
+
+<script>
+    let time = 60; // 1 minutes = 60 seconds
+
+    function startTimer() {
+        let minutes = Math.floor(time / 60);
+        let seconds = time % 60;
+
+        if (seconds < 10) seconds = "0" + seconds;
+        if (minutes < 10) minutes = "0" + minutes;
+
+        document.getElementById("time").innerHTML = minutes + ":" + seconds;
+
+        time--;
+
+        if (time < 0) {
+            // Time over → direct failed page
+            window.location.href = "failed.html";
+        }
+    }
+
+    setInterval(startTimer, 1000);
+</script>
+
+</body>
+</html>
